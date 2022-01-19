@@ -44,6 +44,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define USE_SERIAL
 
 #define RGB_DI_PIN D3
+//right #define RGB_DI_PIN F7
 #ifdef RGBLIGHT_ENABLE
   #define RGBLIGHT_SPLIT
   #define RGBLED_SPLIT { 18, 18 }
