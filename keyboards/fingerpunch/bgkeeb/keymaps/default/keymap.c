@@ -26,7 +26,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_Q,         KC_W,         KC_E,         KC_R,         KC_T,         KC_Y,    KC_U,         KC_I,         KC_O,         KC_P,
   LALT_T(KC_A), LSFT_T(KC_S), LGUI_T(KC_D), LCTL_T(KC_F), KC_G,         KC_H,    RCTL_T(KC_J), RGUI_T(KC_K), RSFT_T(KC_L), RALT_T(KC_SCLN),
   KC_Z,         KC_X,         KC_C,         KC_V,         KC_B,         KC_N,    KC_M,         KC_COMM,      KC_DOT,       KC_SLSH,
-       KC_MUTE,   KC_LEFT,  LT(_LOWER, KC_ENT),  LT(_SHORTCUT, KC_ESC),       LT(_ADJUST,KC_SPC),  LT(_RAISE, KC_BSPC),    KC_RIGHT,        LCTL(KC_BSPC)
+       KC_MUTE,   KC_TAB,  LT(_LOWER, KC_ENT),  LT(_SHORTCUT, KC_ESC),       KC_SPC,  LT(_RAISE, KC_BSPC),    LT(_ADJUST, KC_RIGHT),        LCTL(KC_BSPC)
 ),
 
 
@@ -44,8 +44,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 /* Raise */
 [_RAISE] = LAYOUT_split_3x5_4(
-  KC_QUOT, KC_QUES, KC_EXLM, KC_ASTR, KC_TILD,      KC_CIRC, KC_UNDS, _______, _______, KC_PIPE,
-  KC_AT,   KC_HASH, KC_DLR,  KC_LPRN, KC_LBRC,      KC_RBRC, KC_RPRN, _______, _______, _______,
+  KC_QUOT, KC_QUES, KC_EXLM, KC_ASTR, KC_TILD,      KC_CIRC, KC_UNDS, _______, KC_GRV,  KC_PIPE,
+  KC_AT,   KC_HASH, KC_DLR,  KC_LPRN, KC_LBRC,      KC_RBRC, KC_RPRN, _______, _______, KC_EQL,
   KC_DQUO, KC_PERC, KC_COLN, KC_LCBR, KC_BSLS,      KC_AMPR, KC_RCBR, _______, _______, _______,
            _______, _______, _______, _______,      _______, _______, _______, _______
 ),
@@ -54,9 +54,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 /* Shortcut */
 [_SHORTCUT] = LAYOUT_split_3x5_4(
-  LALT(KC_F4),  _______, KC_END,  _______, _______,      KC_WBAK, LCTL(KC_PGUP), LCTL(KC_PGDN), KC_WFWD, KC_MPRV,
-  KC_HOME,      _______, KC_DEL,  _______, _______,      KC_LEFT, KC_DOWN,       KC_UP,         KC_RGHT, _______,
-  _______,      _______, KC_CAPS, _______, _______,      KC_MNXT, _______,       _______,       KC_MPLY, _______,
+  LALT(KC_F4),  _______, KC_END,  _______, RGB_TOG,      KC_WBAK, LCTL(KC_PGUP), LCTL(KC_PGDN), KC_WFWD, KC_MPRV,
+  KC_HOME,      _______, KC_DEL,  RGB_MOD, _______,      KC_LEFT, KC_DOWN,       KC_UP,         KC_RGHT, _______,
+  _______,      _______, KC_CAPS, _______, RGB_RMOD,      KC_MNXT, _______,       _______,      _______, KC_MPLY,
                 _______, _______, _______, _______,      _______, _______, _______, _______
 ),
 
@@ -177,3 +177,20 @@ bool encoder_update_user(uint8_t index, bool clockwise) {
 }
 #endif
 
+#ifdef TAPPING_TERM_PER_KEY
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case LT(_QWERTY, KC_A):
+        case LT(_QWERTY, KC_S):
+        case LT(_QWERTY, KC_D):
+        case LT(_QWERTY, KC_F):
+        case LT(_QWERTY, KC_J):
+        case LT(_QWERTY, KC_K):
+        case LT(_QWERTY, KC_L):
+        case LT(_QWERTY, KC_SCLN):
+            return 400;
+        default:
+            return TAPPING_TERM;
+    }
+}
+#endif
