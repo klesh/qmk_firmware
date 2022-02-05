@@ -83,6 +83,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define ENCODER_RESOLUTION 2
 // Per encoder settings
 //#define ENCODER_RESOLUTIONS { 2, 2 }
+#define ENCODERS_B_REVERSE
 
 /* define if matrix has ghost */
 //#define MATRIX_HAS_GHOST
