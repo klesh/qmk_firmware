@@ -26,7 +26,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_Q,         KC_W,         KC_E,         KC_R,         KC_T,         KC_Y,    KC_U,         KC_I,            KC_O,           KC_P,
   LALT_T(KC_A), LSFT_T(KC_S), LGUI_T(KC_D), LCTL_T(KC_F), KC_G,         KC_H,    RCTL_T(KC_J), RGUI_T(KC_K),    RSFT_T(KC_L),   RALT_T(KC_SCLN),
   LCTL_T(KC_Z), LGUI_T(KC_X), LSFT_T(KC_C), LALT_T(KC_V), KC_B,         KC_N,    RALT_T(KC_M), RSFT_T(KC_COMM), RGUI_T(KC_DOT), RCTL_T(KC_SLSH),
-       KC_MUTE,   KC_TAB,  LT(_LOWER, KC_ENT),  LT(_SHORTCUT, KC_ESC),       KC_SPC,  LT(_RAISE, KC_BSPC),   LT(_ADJUST, KC_ENT),    KC_MPLY
+       KC_MUTE,   KC_TAB,  LT(_LOWER, KC_ENT),  LT(_SHORTCUT, KC_ESC),  RSFT_T(KC_SPC) ,  LT(_RAISE, KC_BSPC),   LT(_ADJUST, KC_ENT),    KC_MPLY
 ),
 
 
