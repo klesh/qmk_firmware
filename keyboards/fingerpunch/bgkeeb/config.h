@@ -60,7 +60,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // /*== all animations enable ==*/
 //  #define RGBLIGHT_ANIMATIONS
 // /*== or choose animations ==*/
-//   #define RGBLIGHT_EFFECT_BREATHING
+   #define RGBLIGHT_EFFECT_BREATHING
 //   #define RGBLIGHT_EFFECT_RAINBOW_MOOD
    #define RGBLIGHT_EFFECT_RAINBOW_SWIRL
 //   #define RGBLIGHT_EFFECT_SNAKE
@@ -114,6 +114,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 //#define TAPPING_TERM_PER_KEY
 //#define TAPPING_TERM  500
-#define PERMISSIVE_HOLD
 //#define HOLD_ON_OTHER_KEY_PRESS
+#define PERMISSIVE_HOLD
 #define IGNORE_MOD_TAP_INTERRUPT
