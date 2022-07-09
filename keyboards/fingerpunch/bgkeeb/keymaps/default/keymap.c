@@ -44,9 +44,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 /* Raise */
 [_RAISE] = LAYOUT_split_3x5_4(
-  KC_QUOT, KC_QUES, KC_EXLM, KC_ASTR, KC_TILD,      KC_CIRC, KC_UNDS, _______, KC_GRV,  KC_PIPE,
-  KC_AT,   KC_HASH, KC_DLR,  KC_LPRN, KC_LBRC,      KC_RBRC, KC_RPRN, _______, _______, KC_EQL,
-  KC_DQUO, KC_PERC, KC_COLN, KC_LCBR, KC_BSLS,      KC_AMPR, KC_RCBR, _______, _______, _______,
+  KC_QUOT, KC_DQUO, KC_EXLM, KC_ASTR, KC_TILD,      _______, KC_UNDS, _______, KC_GRV,  KC_PIPE,
+  KC_AT,   KC_HASH, KC_DLR,  KC_LPRN, KC_RPRN,      _______, KC_RBRC, KC_LBRC, KC_LCBR, KC_RCBR,
+  _______, KC_PERC, _______, KC_CIRC, KC_BSLS,      KC_AMPR, _______, _______, KC_EQL , _______,
            _______, _______, _______, _______,      _______, _______, _______, _______
 ),
 
@@ -54,10 +54,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 /* Shortcut */
 [_SHORTCUT] = LAYOUT_split_3x5_4(
-  LALT(KC_F4),  _______, KC_END,  _______, RGB_TOG,      KC_WBAK, LCTL(KC_PGUP), LCTL(KC_PGDN), KC_WFWD, KC_MPRV,
-  KC_HOME,      KC_BSPC, KC_DEL,  RGB_MOD, _______,      KC_LEFT, KC_DOWN,       KC_UP,         KC_RGHT, _______,
-  _______,      _______, KC_CAPS, _______, RGB_RMOD,      KC_MNXT, _______,       _______,      _______, KC_MPLY,
-                _______, _______, _______, _______,      _______, _______, _______, _______
+  LALT(KC_F4),  LCTL(KC_RGHT),  KC_END,  _______, RGB_TOG,          KC_WBAK, LCTL(KC_PGUP), LCTL(KC_PGDN), KC_WFWD, KC_MPRV,
+  KC_HOME,      KC_BSPC,        KC_DEL,  RGB_MOD, RGB_RMOD,         KC_LEFT, KC_DOWN,       KC_UP,         KC_RGHT, _______,
+  _______,      _______,        KC_CAPS, _______, LCTL(KC_LEFT),    KC_MNXT, _______,       _______,      _______, KC_MPLY,
+                _______, _______, _______, _______,                 _______, _______, _______, _______
 ),
 
 /* Adjust (Lower + Raise)

@@ -20,12 +20,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "config_common.h"
 
 /* USB Device descriptor parameter */
-#define DEVICE_VER      0x0001
+#define DEVICE_VER      0x3431
 #define VENDOR_ID       0xFEFE
-#define PRODUCT_ID      0x8814
+#define PRODUCT_ID      0x0014
 #define MANUFACTURER    sadekbaroudi
-#define PRODUCT         sadekbaroudi bgkeeb
-#define DESCRIPTION     sadekbaroudi bgkeeb
+#define PRODUCT         bgkeeb
+#define DESCRIPTION     bgkeeb
 
 /* key matrix size */
 // Rows are doubled-up
