@@ -45,7 +45,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 /* Raise */
 [_RAISE] = LAYOUT_split_3x5_4(
   KC_QUOT, KC_DQUO, KC_EXLM, KC_ASTR, KC_TILD,      _______, KC_UNDS, _______, KC_GRV,  KC_PIPE,
-  KC_AT,   KC_HASH, KC_DLR,  KC_LPRN, KC_RPRN,      _______, KC_RBRC, KC_LBRC, KC_LCBR, KC_RCBR,
+  KC_AT,   KC_HASH, KC_DLR,  KC_LPRN, KC_RPRN,      _______, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR,
   _______, KC_PERC, _______, KC_CIRC, KC_BSLS,      KC_AMPR, _______, _______, KC_EQL , _______,
            _______, _______, _______, _______,      _______, _______, _______, _______
 ),
