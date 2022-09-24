@@ -5,10 +5,22 @@
 
 #include "config_common.h"
 
+#define MASTER_RIGHT
+
 /* key matrix size */
 #define MATRIX_ROWS 8
 #define MATRIX_COLS 6
 
+/*
+#define DIRECT_PINS {{NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN}, \
+                     {NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN}, \
+                     {NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN}, \
+                     {NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN}}
+#define DIRECT_PINS_RIGHT {{NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN}, \
+                     {NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN}, \
+                     {NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN}, \
+                     {NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN, NO_PIN}}
+                     */
 #define DIRECT_PINS {{B1, B10, A8, B15, B14, B13}, \
                      {B9, B8, B5, B4, B3, A15}, \
                      {A3, A4, A5, A6, A7, B0}, \
@@ -46,4 +58,15 @@
 //#define NO_ACTION_ONESHOT
 
 #define IGNORE_MOD_TAP_INTERRUPT
+
+
+#define PS2_CLOCK_PIN A9
+#define PS2_DATA_PIN  B2
+// #define PS2_CLOCK_PIN A8
+// #define PS2_DATA_PIN  A9
+
+// #define PS2_MOUSE_DEBUG_HID
+// #define PS2_MOUSE_DEBUG_RAW
+// #define PS2_MOUSE_USE_REMOTE_MODE
+#define PS2_MOUSE_ROTATE 270
 
