@@ -62,11 +62,13 @@
 
 #define PS2_CLOCK_PIN A9
 #define PS2_DATA_PIN  B2
-// #define PS2_CLOCK_PIN A8
-// #define PS2_DATA_PIN  A9
 
 // #define PS2_MOUSE_DEBUG_HID
 // #define PS2_MOUSE_DEBUG_RAW
 // #define PS2_MOUSE_USE_REMOTE_MODE
 #define PS2_MOUSE_ROTATE 270
-
+#define PS2_MOUSE_SCROLL_BTN_MASK (1 << 3) /* set button 4 for scrolling */
+#define PS2_MOUSE_SCROLL_DIVISOR_V 4
+#define PS2_MOUSE_SCROLL_DIVISOR_H 4
+#define AUTO_BUTTONS
+#define AUTO_BUTTONS_TIMEOUT 2000
