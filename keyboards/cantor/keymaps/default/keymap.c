@@ -8,7 +8,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	[1] = LAYOUT_split_3x6_3(KC_NO, KC_F9, KC_F10, KC_F11, KC_F12, LGUI(KC_F3), KC_DOT, KC_7, KC_8, KC_9, KC_EQL, KC_NO, KC_NO, KC_F5, KC_F6, KC_F7, KC_F8, LGUI(KC_F2), KC_MINS, KC_4, KC_5, KC_6, KC_PLUS, KC_NO, KC_NO, KC_F1, KC_F2, KC_F3, KC_F4, LGUI(KC_F1), KC_ASTR, KC_1, KC_2, KC_3, KC_SLSH, KC_NO, KC_TRNS, KC_TRNS, KC_TRNS, KC_0, KC_DOT, KC_TRNS),
 	[2] = LAYOUT_split_3x6_3(KC_NO, KC_QUOT, KC_DQUO, KC_EXLM, KC_ASTR, KC_TILD, KC_NO, KC_UNDS, KC_NO, KC_GRV, KC_PIPE, KC_NO, KC_NO, KC_AT, KC_HASH, KC_DLR, KC_LPRN, KC_RPRN, TO(4), KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, KC_NO, KC_NO, KC_NO, KC_PERC, KC_NO, KC_CIRC, KC_BSLS, KC_AMPR, KC_NO, KC_NO, KC_EQL, KC_NO, KC_NO, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS),
 	[3] = LAYOUT_split_3x6_3(KC_NO, LALT(KC_F4), TO(4), KC_END, KC_BTN3, KC_BTN2, KC_WBAK, LCTL(KC_PGUP), LCTL(KC_PGDN), KC_WFWD, KC_MPRV, KC_NO, KC_NO, KC_HOME, KC_BSPC, KC_DEL, LCTL(KC_RGHT), KC_BTN1, KC_LEFT, KC_DOWN, KC_UP, KC_RGHT, KC_NO, KC_NO, KC_NO, LGUI(KC_F1), LGUI(KC_F2), RCS(KC_C), RCS(KC_V), LCTL(KC_LEFT), KC_MNXT, KC_MUTE, KC_VOLD, KC_VOLU, KC_MPLY, KC_NO, KC_TRNS, KC_TRNS, KC_TRNS, KC_BTN1, KC_BTN2, KC_BTN3),
-	[4] = LAYOUT_split_3x6_3(KC_NO, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_NO, KC_NO, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_BTN3, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_NO, KC_NO, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_NO, KC_TRNS, KC_TRNS, TG(4), KC_BTN1, KC_BTN2, TG(4))
+	[4] = LAYOUT_split_3x6_3(TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), KC_BTN3, TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), TG(4), KC_BTN1, KC_BTN2, TG(4))
 };
 
 void keyboard_post_init_user(void) {
@@ -25,23 +25,17 @@ static uint16_t auto_buttons_timer;
 extern int tp_buttons; // mousekey button state set in action.c and used in ps2_mouse.c
 
 void ps2_mouse_moved_user(report_mouse_t *mouse_report) {
-    if (auto_buttons_timer) {
-        auto_buttons_timer = timer_read();
-    } else {
-        if (!tp_buttons) {
-            layer_on(4);
-            auto_buttons_timer = timer_read();
-        }
-    }
+    auto_buttons_timer = timer_read();
+    layer_on(4);
 }
 
-void matrix_scan_user(void) {
-    if (auto_buttons_timer && (timer_elapsed(auto_buttons_timer) > AUTO_BUTTONS_TIMEOUT)) {
-        if (!tp_buttons) {
-            layer_off(4);
-            auto_buttons_timer = 0;
-        }
-    }
-}
+// void matrix_scan_user(void) {
+//     if (auto_buttons_timer && (timer_elapsed(auto_buttons_timer) > AUTO_BUTTONS_TIMEOUT)) {
+//         if (!tp_buttons) {
+//             layer_off(4);
+//             auto_buttons_timer = 0;
+//         }
+//     }
+// }
 
 #endif // defined AUTO_BUTTONS && defined PS2_MOUSE_ENABLE

@@ -295,3 +295,12 @@ static inline void ps2_mouse_scroll_button_task(report_mouse_t *mouse_report) {
 
     RELEASE_SCROLL_BUTTONS;
 }
+
+
+extern int tp_buttons;
+bool has_mouse_report_changed(report_mouse_t* new_report, report_mouse_t* old_report) {
+	static int old_tp_buttons = 0;
+    bool changed = (old_tp_buttons == tp_buttons);
+    old_tp_buttons = tp_buttons;
+    return memcmp(new_report, old_report, sizeof(report_mouse_t)) || changed;
+}
