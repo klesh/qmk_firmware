@@ -1,0 +1,9 @@
+SPLIT_KEYBOARD = yes
+SERIAL_DRIVER = usart
+
+CONSOLE_ENABLE = yes
+
+# JOYSTICK_ENABLE = yes
+# JOYSTICK_DRIVER = analog
+POINTING_DEVICE_ENABLE 	    = yes
+POINTING_DEVICE_DRIVER      = analog_joystick
