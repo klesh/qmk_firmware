@@ -9,4 +9,8 @@
 #  define HAL_USE_ADC TRUE
 #endif
 
+#if defined(PS2_MOUSE_ENABLE)
+#  define PAL_USE_CALLBACKS TRUE
+#endif
+
 #include_next <halconf.h>

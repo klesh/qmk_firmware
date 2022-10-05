@@ -1,4 +1,4 @@
-// Copyright 2022 Diego Palacios (@diepala)
+// Copyright 2022 Klesh Wong (@klesh)
 // SPDX-License-Identifier: GPL-2.0
 
 #include QMK_KEYBOARD_H
@@ -12,9 +12,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
       * ├───┼───┼───┼───┼───┤       ├───┼───┼───┼───┼───┤
       * │ Z │ X │ C │ V │ B │       │ N │ M │ , │ . │ / │
       * └───┴───┴───┴───┴───┘       └───┴───┴───┴───┴───┘
-      *               ┌───┐                   ┌───┐
-      *               │GUI├───┐           ┌───┤Alt│
-      *               └───┤   ├───┐   ┌───┤   ├───┘
+      *
+      *           ┌───┐                           ┌───┐
+      *           │LFT├───┐                   ┌───┤RGT│
+      *           └───┤GUI├───┐           ┌───┤Alt├───┘
+      *               └───┤SPC├───┐   ┌───┤   ├───┘
       *                   └───┤Bsp│   │Ent├───┘
       *                       └───┘   └───┘
       */
@@ -29,9 +31,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 void keyboard_post_init_user(void) {
   // Customise these values to desired behaviour
-  debug_enable=true;
+  // debug_enable=true;
   // debug_matrix=true;
-  //debug_keyboard=true;
-  debug_mouse=true;
+  // debug_keyboard=true;
+  // debug_mouse=true;
 }
 
+void ps2_mouse_moved_user(report_mouse_t *mouse_report) {
+    // layer_on(4);
+}

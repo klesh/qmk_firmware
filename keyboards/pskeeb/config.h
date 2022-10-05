@@ -42,10 +42,19 @@
 //#define NO_ACTION_ONESHOT
 
 
+/* important for home-row-modifiers */
+#define IGNORE_MOD_TAP_INTERRUPT
+
+
+/* trackpoint */
+#define PS2_CLOCK_PIN A0
+#define PS2_DATA_PIN  A1
+// #define PS2_MOUSE_ROTATE 270
+
+
+/* joystick */
 #define ANALOG_JOYSTICK_X_AXIS_PIN A0
 #define ANALOG_JOYSTICK_Y_AXIS_PIN A1
-
 #define ANALOG_JOYSTICK_CLICK_PIN B9
-
 #define ANALOG_JOYSTICK_READ_INTERVAL 1
 #define ANALOG_JOYSTICK_SPEED_REGULATOR 10

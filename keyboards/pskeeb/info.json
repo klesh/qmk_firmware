@@ -16,12 +16,9 @@
     "url": "https://github.com/klesh/pskeeb",
     "usb": {
         "device_version": "1.0.0",
-        "pid": "0x0000",
+        "pid": "0x8115",
         "vid": "0xFEED"
     },
-    "community_layouts": [
-        "split_3x5_4"
-    ],
     "layouts": {
         "LAYOUT_split_3x5_4": {
             "layout": [
