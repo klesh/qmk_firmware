@@ -1,5 +1,7 @@
 SPLIT_KEYBOARD = yes
 SERIAL_DRIVER = usart
+BOOTMAGIC_ENABLE = yes
+MOUSEKEY_ENABLE = yes
 
 # joystick as joystick
 # JOYSTICK_ENABLE = yes
