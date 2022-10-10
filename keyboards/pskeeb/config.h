@@ -9,10 +9,19 @@
 #define MATRIX_ROWS 8
 #define MATRIX_COLS 5
 
+#define MASTER_RIGHT
+
 #define DIRECT_PINS {{B10, B1, B0, A7, A6}, \
                      {A5, A4, A3, A2, B8}, \
                      {C15, C14, B12, B13, B14}, \
                      {B5, B4, B3, A15, NO_PIN}}
+
+/*
+#define DIRECT_PINS_RIGHT {{A6, A7, B0, B1, B10}, \
+                     {B8, A2, A3, A4, A5}, \
+                     {B14, B13, B12, C14, C15}, \
+                     {NO_PIN, A15, B3, B4, B5}}
+                     */
 
 #define SERIAL_USART_FULL_DUPLEX   // Enable full duplex operation mode.
 #define SERIAL_USART_TX_PIN B6     // USART TX pin
@@ -49,7 +58,7 @@
 /* trackpoint */
 #define PS2_CLOCK_PIN A0
 #define PS2_DATA_PIN  A1
-// #define PS2_MOUSE_ROTATE 270
+#define PS2_MOUSE_ROTATE 270
 
 
 /* joystick */
