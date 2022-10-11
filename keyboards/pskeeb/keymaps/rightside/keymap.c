@@ -8,12 +8,11 @@ enum layer_names {
     _QWERTY,
     _LOWER,
     _RAISE,
-    _SHORTCUT
+    _SHORTCUT,
+    _MOUSE
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-
-/* Qwerty */
 [_QWERTY] = LAYOUT_split_3x5_4(
   KC_Q,         KC_W,         KC_E,         KC_R,         KC_T,         KC_Y,    KC_U,         KC_I,         KC_O,         KC_P,
   LALT_T(KC_A), LSFT_T(KC_S), LGUI_T(KC_D), LCTL_T(KC_F), KC_G,         KC_H,    RCTL_T(KC_J), RGUI_T(KC_K), RSFT_T(KC_L), RALT_T(KC_SCLN),
@@ -22,8 +21,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 
-
-/* Lower */
 [_LOWER] = LAYOUT_split_3x5_4(
   KC_F9,   KC_F10,  KC_F11,   KC_F12, LGUI(KC_F3),      _______,  KC_7, KC_8, KC_9, KC_EQL,
   KC_F5,   KC_F6,   KC_F7,    KC_F8,  LGUI(KC_F2),      KC_PMNS, KC_4, KC_5, KC_6, KC_PPLS,
@@ -33,8 +30,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 
-
-/* Raise */
 [_RAISE] = LAYOUT_split_3x5_4(
   KC_QUOT, KC_DQUO, KC_EXLM, KC_ASTR, KC_TILD,      _______, KC_UNDS, _______, KC_GRV,  KC_PIPE,
   KC_AT,   KC_HASH, KC_DLR,  KC_LPRN, KC_RPRN,      _______, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR,
@@ -43,13 +38,19 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 
-
-/* Shortcut */
 [_SHORTCUT] = LAYOUT_split_3x5_4(
   LALT(KC_F4),  _______, KC_END,  _______,       _______,            KC_WBAK, LCTL(KC_PGUP), LCTL(KC_PGDN), KC_WFWD, KC_MPRV,
   KC_HOME,      KC_BSPC, KC_DEL,  LCTL(KC_RGHT), _______,            KC_LEFT, KC_DOWN,       KC_UP,         KC_RGHT, _______,
   _______,      _______, KC_CAPS, _______,       LCTL(KC_LEFT),      KC_MNXT, _______,       _______,      _______,  KC_MPLY,
                 _______, _______, _______, _______,                  _______, _______, _______, _______
+),
+
+
+[_MOUSE] = LAYOUT_split_3x5_4(
+  TG(_MOUSE), TG(_MOUSE), TG(_MOUSE), TG(_MOUSE), TG(_MOUSE),        KC_BTN4   , KC_BTN5   , TG(_MOUSE), LCTL(KC_W), TG(_MOUSE),
+  _______   , _______   , _______   , _______   , TG(_MOUSE),        KC_BTN3   , TG(_MOUSE), TG(_MOUSE), TG(_MOUSE), TG(_MOUSE),
+  TG(_MOUSE), TG(_MOUSE), TG(_MOUSE), TG(_MOUSE), TG(_MOUSE),        TG(_MOUSE), TG(_MOUSE), LCTL(KC_R), TG(_MOUSE), TG(_MOUSE),
+              TG(_MOUSE), TG(_MOUSE), TG(_MOUSE), TG(_MOUSE),        KC_BTN1   , KC_BTN2   , TG(_MOUSE), TG(_MOUSE)
 ),
 };
 
@@ -64,7 +65,7 @@ void keyboard_post_init_user(void) {
 }
 
 void ps2_mouse_moved_user(report_mouse_t *mouse_report) {
-    // layer_on(4);
+    layer_on(4);
 }
 
 #ifdef ENCODER_ENABLE
