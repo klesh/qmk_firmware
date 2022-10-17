@@ -21,12 +21,12 @@ void keyboard_post_init_user(void) {
 
 #if defined AUTO_BUTTONS && defined PS2_MOUSE_ENABLE
 
-static uint16_t auto_buttons_timer;
-extern int tp_buttons; // mousekey button state set in action.c and used in ps2_mouse.c
+// static uint16_t auto_buttons_timer;
+// extern int tp_buttons; // mousekey button state set in action.c and used in ps2_mouse.c
 
 void ps2_mouse_moved_user(report_mouse_t *mouse_report) {
-    auto_buttons_timer = timer_read();
-    layer_on(4);
+    // auto_buttons_timer = timer_read();
+    // layer_on(4);
 }
 
 // void matrix_scan_user(void) {
